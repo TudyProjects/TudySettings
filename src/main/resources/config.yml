@@ -1,0 +1,103 @@
+# TudySettings Yapılandırması (MiniMessage formatı desteklenir)
+# Not: ESC ekranındaki buton adı ve ana menü başlığı değişikliklerinin geçerli olması için sunucuyu yeniden başlatmanız gerekir.
+
+storage:
+  type: sqlite
+  file: "data/tudysettings.db"
+
+pause-menu:
+  button-label: "<aqua>TudySMP</aqua>"
+  title: "<aqua>TudySMP</aqua>"
+  subtitle: "<gray>Bir kategori seçin</gray>"
+  close-button: "<red>Kapat</red>"
+
+main-menu:
+  homes:
+    label: "<white>⌂ Evler</white>"
+    tooltip: "<gray>Evler menüsünü aç</gray>"
+    command: "homes"
+  friends:
+    label: "<white>☺ Arkadaşlar</white>"
+    tooltip: "<gray>Arkadaşlar menüsünü aç</gray>"
+    command: "friends"
+  teleport:
+    label: "<white>✦ RTP</white>"
+    tooltip: "<gray>Rastgele güvenli bir konuma ışınlan</gray>"
+    command: "rtp"
+  stats:
+    label: "<white>★ İstatistikler</white>"
+    tooltip: "<gray>Kişisel istatistiklerini görüntüle</gray>"
+    command: "stats"
+  leaderboard:
+    label: "<white>♛ Sıralama</white>"
+    tooltip: "<gray>Sunucu liderlik tablolarını görüntüle</gray>"
+    command: "leaderboard"
+  shard-shop:
+    label: "<#A855F7>♦ Shard Market</#A855F7>"
+    tooltip: "<gray>Shard Market menüsünü aç</gray>"
+    command: "shardshop"
+  settings:
+    label: "<white>⚙ Ayarlar</white>"
+    tooltip: "<gray>TudySMP ayar kategorilerini aç</gray>"
+
+mob-spawn:
+  block-radius: 64.0
+
+menus:
+  back-button: "<gray>← Geri Dön</gray>"
+  settings:
+    title: "<aqua>ᴀʏᴀʀʟᴀʀ</aqua>"
+    subtitle: "<gray>TudySMP ayarlarını değiştirmek için bir kategori seç</gray>"
+
+messages:
+  chat-enabled: "<gray>Sohbet görünürlüğü <aqua>açıldı</aqua>.</gray>"
+  chat-disabled: "<gray>Sohbet görünürlüğü <white>kapatıldı</white>.</gray>"
+  mentions-enabled: "<gray>Bahsetme bildirimleri <aqua>açıldı</aqua>.</gray>"
+  mentions-disabled: "<gray>Bahsetme bildirimleri <white>kapatıldı</white>.</gray>"
+  chat-blocked-self: "<gray>Sohbetin kapalı olduğu için mesaj gönderemezsin. Ayarlardan açabilirsin.</gray>"
+  tpa-enabled: "<gray>Işınlanma istekleri: <green>Herkes</green></gray>"
+  tpa-friends: "<gray>Işınlanma istekleri: <aqua>Sadece Arkadaşlar</aqua></gray>"
+  tpa-disabled: "<gray>Işınlanma istekleri: <red>Kapalı</red></gray>"
+  tpauto-enabled: "<gray>Otomatik TPA kabul <aqua>açıldı</aqua>.</gray>"
+  tpauto-disabled: "<gray>Otomatik TPA kabul <white>kapatıldı</white>.</gray>"
+  tpa-menu-enabled: "<gray>TPA onay menüsü <aqua>açıldı</aqua>.</gray>"
+  tpa-menu-disabled: "<gray>TPA onay menüsü <white>kapatıldı</white>. Gelen istekleri sohbetten kabul edebilirsin.</gray>"
+  friend-requests-enabled: "<gray>Arkadaşlık isteklerini alma <aqua>açıldı</aqua>.</gray>"
+  friend-requests-disabled: "<gray>Arkadaşlık isteklerini alma <white>kapatıldı</white>.</gray>"
+  friend-join-quit-enabled: "<gray>Arkadaş giriş/çıkış bildirimleri <aqua>açıldı</aqua>.</gray>"
+  friend-join-quit-disabled: "<gray>Arkadaş giriş/çıkış bildirimleri <white>kapatıldı</white>.</gray>"
+  auction-alerts-enabled: "<gray>İhale duyuru bildirimleri <aqua>açıldı</aqua>.</gray>"
+  auction-alerts-disabled: "<gray>İhale duyuru bildirimleri <white>kapatıldı</white>.</gray>"
+  order-alerts-enabled: "<gray>Sipariş duyuru bildirimleri <aqua>açıldı</aqua>.</gray>"
+  order-alerts-disabled: "<gray>Sipariş duyuru bildirimleri <white>kapatıldı</white>.</gray>"
+  bounty-alerts-enabled: "<gray>Ödül duyuru bildirimleri <aqua>açıldı</aqua>.</gray>"
+  bounty-alerts-disabled: "<gray>Ödül duyuru bildirimleri <white>kapatıldı</white>.</gray>"
+  shard-alerts-enabled: "<gray>Bonus Shard bildirimi <aqua>açıldı</aqua>.</gray>"
+  shard-alerts-disabled: "<gray>Bonus Shard bildirimi <white>kapatıldı</white>.</gray>"
+  pay-enabled: "<gray>Ödeme izni: <green>Herkes</green></gray>"
+  pay-friends: "<gray>Ödeme izni: <aqua>Sadece Arkadaşlar</aqua></gray>"
+  pay-disabled: "<gray>Ödeme izni: <red>Kapalı</red></gray>"
+  auction-quick-buy-enabled: "<gray>İhale hızlı satın alma <aqua>açıldı</aqua>.</gray>"
+  auction-quick-buy-disabled: "<gray>İhale hızlı satın alma <white>kapatıldı</white>.</gray>"
+  auction-quick-sell-enabled: "<gray>İhale hızlı satış <aqua>açıldı</aqua>.</gray>"
+  auction-quick-sell-disabled: "<gray>İhale hızlı satış <white>kapatıldı</white>.</gray>"
+  mob-spawning-enabled: "<gray>Yakınında doğal mob doğması <aqua>açıldı</aqua>.</gray>"
+  mob-spawning-disabled: "<gray>Yakınında doğal mob doğması <white>kapatıldı</white>.</gray>"
+  phantom-spawning-enabled: "<gray>Phantom doğması <aqua>açıldı</aqua>.</gray>"
+  phantom-spawning-disabled: "<gray>Phantom doğması <white>kapatıldı</white>.</gray>"
+  nv-enabled: "<gray>Gece görüşü <aqua>açıldı</aqua>.</gray>"
+  nv-disabled: "<gray>Gece görüşü <white>kapatıldı</white>.</gray>"
+  worth-enabled: "<gray>Eşya üzerinde değer gösterimi <aqua>açıldı</aqua>.</gray>"
+  worth-disabled: "<gray>Eşya üzerinde değer gösterimi <white>kapatıldı</white>.</gray>"
+  money-nametags-enabled: "<gray>Para isim etiketleri <aqua>açıldı</aqua>.</gray>"
+  money-nametags-disabled: "<gray>Para isim etiketleri <white>kapatıldı</white>.</gray>"
+  scoreboard-toggled: "<gray>Skor tablosu görünürlüğü değiştirildi.</gray>"
+  coming-soon: "<gray>Bu ayar yakında aktif edilecek.</gray>"
+  reloaded: "<gray>TudySettings yapılandırması yenilendi.</gray>"
+  no-permission: "<gray>Bu komutu kullanma yetkin yok.</gray>"
+
+# Otomatik Güncelleme (GitHub Releases)
+auto-update: false
+update-checker:
+  enabled: true
+  github-repo: "TudyProjects/TudySettings"

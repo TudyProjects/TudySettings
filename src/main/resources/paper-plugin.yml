@@ -1,0 +1,18 @@
+name: TudySettings
+version: '${version}'
+main: com.tudysmp.tudysettings.TudySettingsPlugin
+bootstrapper: com.tudysmp.tudysettings.TudySettingsBootstrap
+api-version: '26.4.1'
+description: Paper yerel Dialog API tabanlı TudySMP ESC menüsü ve oyuncu ayarları eklentisi.
+authors:
+  - tudy314
+dependencies:
+  server:
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: false
+      join-classpath: true
