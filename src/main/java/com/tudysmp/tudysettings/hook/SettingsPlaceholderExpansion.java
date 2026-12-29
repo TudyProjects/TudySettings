@@ -6,6 +6,9 @@ import org.bukkit.OfflinePlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.Locale;
+import java.util.UUID;
+
 public final class SettingsPlaceholderExpansion extends PlaceholderExpansion {
 
     private final PlayerSettingsManager settingsManager;
@@ -21,12 +24,12 @@ public final class SettingsPlaceholderExpansion extends PlaceholderExpansion {
 
     @Override
     public @NotNull String getAuthor() {
-        return "TudySMP";
+        return "tudy314";
     }
 
     @Override
     public @NotNull String getVersion() {
-        return "1.0.0";
+        return "1.0";
     }
 
     @Override
@@ -39,9 +42,20 @@ public final class SettingsPlaceholderExpansion extends PlaceholderExpansion {
         if (player == null) {
             return null;
         }
-        if ("money_nametags".equalsIgnoreCase(params)) {
-            return settingsManager.isMoneyNametagsEnabled(player.getUniqueId()) ? "true" : "false";
-        }
-        return null;
+        UUID uuid = player.getUniqueId();
+        return switch (params.toLowerCase(Locale.ROOT)) {
+            case "money_nametags" -> bool(settingsManager.isMoneyNametagsEnabled(uuid));
+            case "show_ranks" -> bool(settingsManager.isShowRanksEnabled(uuid));
+            case "sb_money" -> bool(settingsManager.isSbMoneyEnabled(uuid));
+            case "sb_shard" -> bool(settingsManager.isSbShardEnabled(uuid));
+            case "sb_kills" -> bool(settingsManager.isSbKillsEnabled(uuid));
+            case "sb_deaths" -> bool(settingsManager.isSbDeathsEnabled(uuid));
+            case "sb_playtime" -> bool(settingsManager.isSbPlaytimeEnabled(uuid));
+            default -> null;
+        };
+    }
+
+    private String bool(boolean val) {
+        return val ? "true" : "false";
     }
 }

@@ -26,11 +26,16 @@ repositories {
         name = 'placeholderapi'
         url = 'https://repo.extendedclip.com/releases/'
     }
+    maven {
+        name = 'codemc'
+        url = 'https://repo.codemc.io/repository/maven-releases/'
+    }
 }
 
 dependencies {
     compileOnly 'io.papermc.paper:paper-api:26.4.1.build.+'
     compileOnly 'me.clip:placeholderapi:2.11.6'
+    compileOnly 'com.github.retrooper:packetevents-spigot:2.14.0'
 }
 
 tasks.withType(JavaCompile).configureEach {

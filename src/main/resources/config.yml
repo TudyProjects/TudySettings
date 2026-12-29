@@ -1,4 +1,7 @@
 # TudySettings Yapılandırması (MiniMessage formatı desteklenir)
+# Language: en (English) | tr (Türkçe)
+locale: en
+
 # Not: ESC ekranındaki buton adı ve ana menü başlığı değişikliklerinin geçerli olması için sunucuyu yeniden başlatmanız gerekir.
 
 storage:

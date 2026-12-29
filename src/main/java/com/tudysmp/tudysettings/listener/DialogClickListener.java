@@ -3,6 +3,7 @@ package com.tudysmp.tudysettings.listener;
 import com.tudysmp.tudysettings.TudySettingsBootstrap;
 import com.tudysmp.tudysettings.TudySettingsPlugin;
 import com.tudysmp.tudysettings.dialog.DialogService;
+import com.tudysmp.tudysettings.service.MessageService;
 import com.tudysmp.tudysettings.storage.PlayerSettingsManager;
 import io.papermc.paper.connection.PlayerGameConnection;
 import io.papermc.paper.event.player.PlayerCustomClickEvent;
@@ -17,15 +18,18 @@ public final class DialogClickListener implements Listener {
     private final TudySettingsPlugin plugin;
     private final DialogService dialogService;
     private final PlayerSettingsManager settingsManager;
+    private final MessageService messageService;
 
     public DialogClickListener(
             TudySettingsPlugin plugin,
             DialogService dialogService,
-            PlayerSettingsManager settingsManager
+            PlayerSettingsManager settingsManager,
+            MessageService messageService
     ) {
         this.plugin = plugin;
         this.dialogService = dialogService;
         this.settingsManager = settingsManager;
+        this.messageService = messageService;
     }
 
     @EventHandler
@@ -52,11 +56,20 @@ public final class DialogClickListener implements Listener {
         } else if (id.equals(TudySettingsBootstrap.CLICK_FRIENDS)) {
             runCommandClosingDialog(player, "main-menu.friends.command", "friends");
         } else if (id.equals(TudySettingsBootstrap.CLICK_TELEPORT)) {
+            if (isInCombat(player)) {
+                player.closeDialog();
+                messageService.send(player, "rtp-in-combat");
+                return;
+            }
             dialogService.openRtpConfirmDialog(player);
         } else if (id.equals(DialogService.CONFIRM_RTP)) {
+            if (isInCombat(player)) {
+                player.closeDialog();
+                messageService.send(player, "rtp-in-combat");
+                return;
+            }
             runCommandClosingDialog(player, "main-menu.teleport.command", "rtp");
         } else if (id.equals(TudySettingsBootstrap.CLICK_STATS)) {
-            // Do NOT closeDialog() before /stats so Paper transitions smoothly directly into the TudyStatistic dialog with zero flicker
             String rawCmd = plugin.getConfig().getString("main-menu.stats.command", "stats");
             String cmd = rawCmd.startsWith("/") ? rawCmd.substring(1) : rawCmd;
             player.performCommand(cmd);
@@ -83,119 +96,186 @@ public final class DialogClickListener implements Listener {
         } else if (id.equals(DialogService.CAT_SCOREBOARD)) {
             dialogService.openScoreboardSettings(player);
 
-        // Functional Toggles
+        // Chat Toggles
         } else if (id.equals(DialogService.TOGGLE_CHAT)) {
             boolean on = settingsManager.toggleChat(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.chat-enabled" : "messages.chat-disabled");
+            messageService.send(player, on ? "chat-enabled" : "chat-disabled");
             dialogService.openChatSettings(player);
         } else if (id.equals(DialogService.TOGGLE_MENTIONS)) {
             boolean on = dialogService.callBool("TudyChat", "toggleMentions", player.getUniqueId(), true);
-            sendConfigMsg(player, on ? "messages.mentions-enabled" : "messages.mentions-disabled");
+            messageService.send(player, on ? "mentions-enabled" : "mentions-disabled");
             dialogService.openChatSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_PRIVATE_MESSAGES)) {
+            boolean on = settingsManager.togglePrivateMessages(player.getUniqueId());
+            messageService.send(player, on ? "private-messages-enabled" : "private-messages-disabled");
+            dialogService.openChatSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_CHAT_SOUNDS)) {
+            boolean on = settingsManager.toggleChatSounds(player.getUniqueId());
+            messageService.send(player, on ? "chat-sounds-enabled" : "chat-sounds-disabled");
+            dialogService.openChatSettings(player);
+
+        // Notification Toggles
         } else if (id.equals(DialogService.TOGGLE_FRIENDS)) {
             boolean on = dialogService.callBool("TudyFriends", "toggleAcceptingRequests", player.getUniqueId(), true);
-            sendConfigMsg(player, on ? "messages.friend-requests-enabled" : "messages.friend-requests-disabled");
+            messageService.send(player, on ? "friend-requests-enabled" : "friend-requests-disabled");
             dialogService.openNotificationSettings(player);
         } else if (id.equals(DialogService.TOGGLE_FRIEND_JOIN_QUIT)) {
             boolean on = dialogService.callBool("TudyFriends", "toggleJoinQuitNotify", player.getUniqueId(), true);
-            sendConfigMsg(player, on ? "messages.friend-join-quit-enabled" : "messages.friend-join-quit-disabled");
+            messageService.send(player, on ? "friend-join-quit-enabled" : "friend-join-quit-disabled");
             dialogService.openNotificationSettings(player);
         } else if (id.equals(DialogService.TOGGLE_AUCTION_ALERTS)) {
             boolean on = settingsManager.toggleAuctionAlerts(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.auction-alerts-enabled" : "messages.auction-alerts-disabled");
+            messageService.send(player, on ? "auction-alerts-enabled" : "auction-alerts-disabled");
             dialogService.openNotificationSettings(player);
         } else if (id.equals(DialogService.TOGGLE_ORDER_ALERTS)) {
             boolean on = settingsManager.toggleOrderAlerts(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.order-alerts-enabled" : "messages.order-alerts-disabled");
+            messageService.send(player, on ? "order-alerts-enabled" : "order-alerts-disabled");
             dialogService.openNotificationSettings(player);
         } else if (id.equals(DialogService.TOGGLE_BOUNTY_ALERTS)) {
             boolean on = settingsManager.toggleBountyAlerts(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.bounty-alerts-enabled" : "messages.bounty-alerts-disabled");
+            messageService.send(player, on ? "bounty-alerts-enabled" : "bounty-alerts-disabled");
             dialogService.openNotificationSettings(player);
         } else if (id.equals(DialogService.TOGGLE_SHARD_ALERTS)) {
             boolean on = settingsManager.toggleShardAlerts(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.shard-alerts-enabled" : "messages.shard-alerts-disabled");
+            messageService.send(player, on ? "shard-alerts-enabled" : "shard-alerts-disabled");
             dialogService.openNotificationSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_PAY_ALERTS)) {
+            boolean on = settingsManager.togglePayAlerts(player.getUniqueId());
+            messageService.send(player, on ? "pay-alerts-enabled" : "pay-alerts-disabled");
+            dialogService.openNotificationSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_SERVER_SOUNDS)) {
+            boolean on = settingsManager.toggleServerSounds(player.getUniqueId());
+            messageService.send(player, on ? "server-sounds-enabled" : "server-sounds-disabled");
+            dialogService.openNotificationSettings(player);
+
+        // Teleport Toggles
         } else if (id.equals(DialogService.TOGGLE_TPA)) {
             String mode = dialogService.callString("TudyTpa", "cycleTpaMode", player.getUniqueId(), "ALL");
             String msgKey = switch (mode) {
-                case "FRIENDS" -> "messages.tpa-friends";
-                case "OFF" -> "messages.tpa-disabled";
-                default -> "messages.tpa-enabled";
+                case "FRIENDS" -> "tpa-friends";
+                case "OFF" -> "tpa-disabled";
+                default -> "tpa-enabled";
             };
-            sendConfigMsg(player, msgKey);
+            messageService.send(player, msgKey);
             dialogService.openTeleportSettings(player);
         } else if (id.equals(DialogService.TOGGLE_TPA_AUTO)) {
             boolean on = dialogService.callBool("TudyTpa", "toggleAutoAccept", player.getUniqueId(), false);
-            sendConfigMsg(player, on ? "messages.tpauto-enabled" : "messages.tpauto-disabled");
+            messageService.send(player, on ? "tpauto-enabled" : "tpauto-disabled");
             dialogService.openTeleportSettings(player);
         } else if (id.equals(DialogService.TOGGLE_TPA_MENU)) {
             boolean on = dialogService.callBool("TudyTpa", "toggleTpaMenu", player.getUniqueId(), true);
-            sendConfigMsg(player, on ? "messages.tpa-menu-enabled" : "messages.tpa-menu-disabled");
+            messageService.send(player, on ? "tpa-menu-enabled" : "tpa-menu-disabled");
             dialogService.openTeleportSettings(player);
+
+        // Economy Toggles
         } else if (id.equals(DialogService.TOGGLE_ALLOW_PAYMENTS)) {
             var mode = settingsManager.cycleAllowPaymentsMode(player.getUniqueId());
             String msgKey = switch (mode) {
-                case FRIENDS -> "messages.pay-friends";
-                case OFF -> "messages.pay-disabled";
-                default -> "messages.pay-enabled";
+                case FRIENDS -> "pay-friends";
+                case OFF -> "pay-disabled";
+                default -> "pay-enabled";
             };
-            sendConfigMsg(player, msgKey);
+            messageService.send(player, msgKey);
             dialogService.openEconomySettings(player);
         } else if (id.equals(DialogService.TOGGLE_AUCTION_QUICK_BUY)) {
             boolean on = settingsManager.toggleAuctionQuickBuy(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.auction-quick-buy-enabled" : "messages.auction-quick-buy-disabled");
+            messageService.send(player, on ? "auction-quick-buy-enabled" : "auction-quick-buy-disabled");
             dialogService.openEconomySettings(player);
         } else if (id.equals(DialogService.TOGGLE_AUCTION_QUICK_SELL)) {
             boolean on = settingsManager.toggleAuctionQuickSell(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.auction-quick-sell-enabled" : "messages.auction-quick-sell-disabled");
+            messageService.send(player, on ? "auction-quick-sell-enabled" : "auction-quick-sell-disabled");
             dialogService.openEconomySettings(player);
         } else if (id.equals(DialogService.TOGGLE_WORTH)) {
             boolean on = dialogService.callBool("TudyWorth", "toggleWorthDisplay", player.getUniqueId(), true);
-            sendConfigMsg(player, on ? "messages.worth-enabled" : "messages.worth-disabled");
+            messageService.send(player, on ? "worth-enabled" : "worth-disabled");
             dialogService.openEconomySettings(player);
+
+        // Gameplay Toggles
         } else if (id.equals(DialogService.TOGGLE_MOB_SPAWN)) {
             boolean on = settingsManager.toggleMobSpawning(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.mob-spawning-enabled" : "messages.mob-spawning-disabled");
+            messageService.send(player, on ? "mob-spawning-enabled" : "mob-spawning-disabled");
             dialogService.openGameplaySettings(player);
         } else if (id.equals(DialogService.TOGGLE_PHANTOM_SPAWN)) {
             boolean on = settingsManager.togglePhantomSpawning(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.phantom-spawning-enabled" : "messages.phantom-spawning-disabled");
+            messageService.send(player, on ? "phantom-spawning-enabled" : "phantom-spawning-disabled");
             dialogService.openGameplaySettings(player);
         } else if (id.equals(DialogService.TOGGLE_NV)) {
             boolean on = dialogService.callBool("TudyNV", "toggleNightVision", player.getUniqueId(), false);
-            sendConfigMsg(player, on ? "messages.nv-enabled" : "messages.nv-disabled");
+            messageService.send(player, on ? "nv-enabled" : "nv-disabled");
             dialogService.openGameplaySettings(player);
+        } else if (id.equals(DialogService.TOGGLE_DESTROY_PEARL)) {
+            boolean on = settingsManager.toggleDestroyPearlOnDeath(player.getUniqueId());
+            messageService.send(player, on ? "destroy-pearl-enabled" : "destroy-pearl-disabled");
+            dialogService.openGameplaySettings(player);
+        } else if (id.equals(DialogService.TOGGLE_FAST_CRYSTAL)) {
+            boolean on = dialogService.callBool("TudyFastCrystal", "toggleFastCrystal", player.getUniqueId(), true);
+            messageService.send(player, on ? "fast-crystal-enabled" : "fast-crystal-disabled");
+            dialogService.openGameplaySettings(player);
+
+        // Visual Toggles
         } else if (id.equals(DialogService.TOGGLE_MONEY_NAMETAGS)) {
             boolean on = settingsManager.toggleMoneyNametags(player.getUniqueId());
-            sendConfigMsg(player, on ? "messages.money-nametags-enabled" : "messages.money-nametags-disabled");
+            messageService.send(player, on ? "money-nametags-enabled" : "money-nametags-disabled");
             dialogService.openVisualSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_SHOW_RANKS)) {
+            boolean on = settingsManager.toggleShowRanks(player.getUniqueId());
+            plugin.refreshRanksFor(player, on);
+            messageService.send(player, on ? "show-ranks-enabled" : "show-ranks-disabled");
+            dialogService.openVisualSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_HIDE_COORDS)) {
+            boolean on = settingsManager.toggleHideCoords(player.getUniqueId());
+            plugin.applyReducedDebugInfo(player, on);
+            messageService.send(player, on ? "hide-coords-enabled" : "hide-coords-disabled");
+            dialogService.openVisualSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_TOTEM_PARTICLES)) {
+            boolean on = settingsManager.toggleTotemParticles(player.getUniqueId());
+            messageService.send(player, on ? "totem-particles-enabled" : "totem-particles-disabled");
+            dialogService.openVisualSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_EXPLOSION_PARTICLES)) {
+            boolean on = settingsManager.toggleExplosionParticles(player.getUniqueId());
+            messageService.send(player, on ? "explosion-particles-enabled" : "explosion-particles-disabled");
+            dialogService.openVisualSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_EXPLOSION_SOUNDS)) {
+            boolean on = settingsManager.toggleExplosionSounds(player.getUniqueId());
+            messageService.send(player, on ? "explosion-sounds-enabled" : "explosion-sounds-disabled");
+            dialogService.openVisualSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_COMBAT_TIMER)) {
+            boolean on = settingsManager.toggleCombatTimer(player.getUniqueId());
+            messageService.send(player, on ? "combat-timer-enabled" : "combat-timer-disabled");
+            dialogService.openVisualSettings(player);
+
+        // Scoreboard Toggles
         } else if (id.equals(DialogService.TOGGLE_SCOREBOARD)) {
             settingsManager.toggleScoreboard(player.getUniqueId());
             player.performCommand("sb");
-            sendConfigMsg(player, "messages.scoreboard-toggled");
+            messageService.send(player, "scoreboard-toggled");
             dialogService.openScoreboardSettings(player);
-
-        // Visual-only placeholders
-        } else if (id.equals(DialogService.VISUAL_ONLY_CHAT)) {
-            sendSoon(player);
-            dialogService.openChatSettings(player);
-        } else if (id.equals(DialogService.VISUAL_ONLY_NOTIF)) {
-            sendSoon(player);
-            dialogService.openNotificationSettings(player);
-        } else if (id.equals(DialogService.VISUAL_ONLY_ECON)) {
-            sendSoon(player);
-            dialogService.openEconomySettings(player);
-        } else if (id.equals(DialogService.VISUAL_ONLY_GAME)) {
-            sendSoon(player);
-            dialogService.openGameplaySettings(player);
-        } else if (id.equals(DialogService.VISUAL_ONLY_VIS)) {
-            sendSoon(player);
-            dialogService.openVisualSettings(player);
-        } else if (id.equals(DialogService.VISUAL_ONLY_SB)) {
-            sendSoon(player);
+        } else if (id.equals(DialogService.TOGGLE_SB_MONEY)) {
+            boolean on = settingsManager.toggleSbMoney(player.getUniqueId());
+            messageService.send(player, on ? "sb-line-enabled" : "sb-line-disabled");
+            dialogService.openScoreboardSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_SB_SHARD)) {
+            boolean on = settingsManager.toggleSbShard(player.getUniqueId());
+            messageService.send(player, on ? "sb-line-enabled" : "sb-line-disabled");
+            dialogService.openScoreboardSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_SB_KILLS)) {
+            boolean on = settingsManager.toggleSbKills(player.getUniqueId());
+            messageService.send(player, on ? "sb-line-enabled" : "sb-line-disabled");
+            dialogService.openScoreboardSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_SB_DEATHS)) {
+            boolean on = settingsManager.toggleSbDeaths(player.getUniqueId());
+            messageService.send(player, on ? "sb-line-enabled" : "sb-line-disabled");
+            dialogService.openScoreboardSettings(player);
+        } else if (id.equals(DialogService.TOGGLE_SB_PLAYTIME)) {
+            boolean on = settingsManager.toggleSbPlaytime(player.getUniqueId());
+            messageService.send(player, on ? "sb-line-enabled" : "sb-line-disabled");
             dialogService.openScoreboardSettings(player);
         }
+    }
+
+    private boolean isInCombat(Player player) {
+        if (player.hasPermission("tudycombatlog.bypass")) return false;
+        return dialogService.callBool("TudyCombatLog", "isInCombat", player.getUniqueId(), false);
     }
 
     private void runCommandClosingDialog(Player player, String configPath, String defaultCmd) {
@@ -205,17 +285,5 @@ public final class DialogClickListener implements Listener {
             String cmd = rawCmd.startsWith("/") ? rawCmd.substring(1) : rawCmd;
             player.performCommand(cmd);
         }
-    }
-
-    private void sendConfigMsg(Player player, String path) {
-        String raw = plugin.getConfig().getString(path, "");
-        if (raw != null && !raw.isBlank()) {
-            player.sendActionBar(dialogService.parse(raw));
-        }
-    }
-
-    private void sendSoon(Player player) {
-        String raw = plugin.getConfig().getString("messages.coming-soon", "<gray>Bu ayar yakında aktif edilecek.</gray>");
-        player.sendActionBar(dialogService.parse(raw));
     }
 }

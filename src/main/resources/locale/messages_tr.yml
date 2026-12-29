@@ -1,0 +1,323 @@
+# TudySettings Mesaj ve Diyalog Yapılandırması (Türkçe)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  chat-enabled:
+    type: ACTIONBAR
+    text: "<gray>Sohbet görünürlüğü <aqua>açıldı</aqua>.</gray>"
+  chat-disabled:
+    type: ACTIONBAR
+    text: "<gray>Sohbet görünürlüğü <white>kapatıldı</white>.</gray>"
+  mentions-enabled:
+    type: ACTIONBAR
+    text: "<gray>Bahsetme bildirimleri <aqua>açıldı</aqua>.</gray>"
+  mentions-disabled:
+    type: ACTIONBAR
+    text: "<gray>Bahsetme bildirimleri <white>kapatıldı</white>.</gray>"
+  private-messages-enabled:
+    type: ACTIONBAR
+    text: "<gray>Özel mesajlar <aqua>açıldı</aqua>.</gray>"
+  private-messages-disabled:
+    type: ACTIONBAR
+    text: "<gray>Özel mesajlar <white>kapatıldı</white>.</gray>"
+  pm-disabled-target:
+    type: ACTIONBAR
+    text: "<gray><white><target></white> özel mesaj alımını kapatmış.</gray>"
+  chat-sounds-enabled:
+    type: ACTIONBAR
+    text: "<gray>Sohbet sesleri <aqua>açıldı</aqua>.</gray>"
+  chat-sounds-disabled:
+    type: ACTIONBAR
+    text: "<gray>Sohbet sesleri <white>kapatıldı</white>.</gray>"
+  chat-blocked-self:
+    type: CHAT
+    text: "<gray>Sohbetin kapalı olduğu için mesaj gönderemezsin. Ayarlardan açabilirsin.</gray>"
+  tpa-enabled:
+    type: ACTIONBAR
+    text: "<gray>Işınlanma istekleri: <green>Herkes</green></gray>"
+  tpa-friends:
+    type: ACTIONBAR
+    text: "<gray>Işınlanma istekleri: <aqua>Sadece Arkadaşlar</aqua></gray>"
+  tpa-disabled:
+    type: ACTIONBAR
+    text: "<gray>Işınlanma istekleri: <red>Kapalı</red></gray>"
+  tpauto-enabled:
+    type: ACTIONBAR
+    text: "<gray>Otomatik TPA kabul <aqua>açıldı</aqua>.</gray>"
+  tpauto-disabled:
+    type: ACTIONBAR
+    text: "<gray>Otomatik TPA kabul <white>kapatıldı</white>.</gray>"
+  tpa-menu-enabled:
+    type: ACTIONBAR
+    text: "<gray>TPA onay menüsü <aqua>açıldı</aqua>.</gray>"
+  tpa-menu-disabled:
+    type: ACTIONBAR
+    text: "<gray>TPA onay menüsü <white>kapatıldı</white>. Gelen istekleri sohbetten kabul edebilirsin.</gray>"
+  friend-requests-enabled:
+    type: ACTIONBAR
+    text: "<gray>Arkadaşlık isteklerini alma <aqua>açıldı</aqua>.</gray>"
+  friend-requests-disabled:
+    type: ACTIONBAR
+    text: "<gray>Arkadaşlık isteklerini alma <white>kapatıldı</white>.</gray>"
+  friend-join-quit-enabled:
+    type: ACTIONBAR
+    text: "<gray>Arkadaş giriş/çıkış bildirimleri <aqua>açıldı</aqua>.</gray>"
+  friend-join-quit-disabled:
+    type: ACTIONBAR
+    text: "<gray>Arkadaş giriş/çıkış bildirimleri <white>kapatıldı</white>.</gray>"
+  auction-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>İhale duyuru bildirimleri <aqua>açıldı</aqua>.</gray>"
+  auction-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>İhale duyuru bildirimleri <white>kapatıldı</white>.</gray>"
+  order-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Sipariş duyuru bildirimleri <aqua>açıldı</aqua>.</gray>"
+  order-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Sipariş duyuru bildirimleri <white>kapatıldı</white>.</gray>"
+  bounty-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Ödül duyuru bildirimleri <aqua>açıldı</aqua>.</gray>"
+  bounty-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Ödül duyuru bildirimleri <white>kapatıldı</white>.</gray>"
+  shard-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Bonus Shard bildirimi <aqua>açıldı</aqua>.</gray>"
+  shard-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Bonus Shard bildirimi <white>kapatıldı</white>.</gray>"
+  pay-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Ödeme bildirimleri <aqua>açıldı</aqua>.</gray>"
+  pay-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Ödeme bildirimleri <white>kapatıldı</white>.</gray>"
+  server-sounds-enabled:
+    type: ACTIONBAR
+    text: "<gray>Sunucu sesleri <aqua>açıldı</aqua>.</gray>"
+  server-sounds-disabled:
+    type: ACTIONBAR
+    text: "<gray>Sunucu sesleri <white>kapatıldı</white>.</gray>"
+  pay-enabled:
+    type: ACTIONBAR
+    text: "<gray>Ödeme izni: <green>Herkes</green></gray>"
+  pay-friends:
+    type: ACTIONBAR
+    text: "<gray>Ödeme izni: <aqua>Sadece Arkadaşlar</aqua></gray>"
+  pay-disabled:
+    type: ACTIONBAR
+    text: "<gray>Ödeme izni: <red>Kapalı</red></gray>"
+  pay-blocked-off:
+    type: ACTIONBAR
+    text: "<gray><white><target></white> para alımını kapatmış.</gray>"
+  pay-blocked-friends:
+    type: ACTIONBAR
+    text: "<gray><white><target></white> sadece arkadaşlarından para kabul ediyor.</gray>"
+  auction-quick-buy-enabled:
+    type: ACTIONBAR
+    text: "<gray>İhale hızlı satın alma <aqua>açıldı</aqua>.</gray>"
+  auction-quick-buy-disabled:
+    type: ACTIONBAR
+    text: "<gray>İhale hızlı satın alma <white>kapatıldı</white>.</gray>"
+  auction-quick-sell-enabled:
+    type: ACTIONBAR
+    text: "<gray>İhale hızlı satış <aqua>açıldı</aqua>.</gray>"
+  auction-quick-sell-disabled:
+    type: ACTIONBAR
+    text: "<gray>İhale hızlı satış <white>kapatıldı</white>.</gray>"
+  mob-spawning-enabled:
+    type: ACTIONBAR
+    text: "<gray>Yakınında doğal mob doğması <aqua>açıldı</aqua>.</gray>"
+  mob-spawning-disabled:
+    type: ACTIONBAR
+    text: "<gray>Yakınında doğal mob doğması <white>kapatıldı</white>.</gray>"
+  phantom-spawning-enabled:
+    type: ACTIONBAR
+    text: "<gray>Phantom doğması <aqua>açıldı</aqua>.</gray>"
+  phantom-spawning-disabled:
+    type: ACTIONBAR
+    text: "<gray>Phantom doğması <white>kapatıldı</white>.</gray>"
+  nv-enabled:
+    type: ACTIONBAR
+    text: "<gray>Gece görüşü <aqua>açıldı</aqua>.</gray>"
+  nv-disabled:
+    type: ACTIONBAR
+    text: "<gray>Gece görüşü <white>kapatıldı</white>.</gray>"
+  destroy-pearl-enabled:
+    type: ACTIONBAR
+    text: "<gray>Ölünce inciyi yok et <aqua>açıldı</aqua>.</gray>"
+  destroy-pearl-disabled:
+    type: ACTIONBAR
+    text: "<gray>Ölünce inciyi yok et <white>kapatıldı</white>.</gray>"
+  fast-crystal-enabled:
+    type: ACTIONBAR
+    text: "<gray>Hızlı kristal <aqua>açıldı</aqua>.</gray>"
+  fast-crystal-disabled:
+    type: ACTIONBAR
+    text: "<gray>Hızlı kristal <white>kapatıldı</white>.</gray>"
+  worth-enabled:
+    type: ACTIONBAR
+    text: "<gray>Eşya üzerinde değer gösterimi <aqua>açıldı</aqua>.</gray>"
+  worth-disabled:
+    type: ACTIONBAR
+    text: "<gray>Eşya üzerinde değer gösterimi <white>kapatıldı</white>.</gray>"
+  money-nametags-enabled:
+    type: ACTIONBAR
+    text: "<gray>Para isim etiketleri <aqua>açıldı</aqua>.</gray>"
+  money-nametags-disabled:
+    type: ACTIONBAR
+    text: "<gray>Para isim etiketleri <white>kapatıldı</white>.</gray>"
+  show-ranks-enabled:
+    type: ACTIONBAR
+    text: "<gray>Oyuncu rütbeleri <aqua>gösteriliyor</aqua>.</gray>"
+  show-ranks-disabled:
+    type: ACTIONBAR
+    text: "<gray>Oyuncu rütbeleri <white>gizlendi</white>.</gray>"
+  hide-coords-enabled:
+    type: ACTIONBAR
+    text: "<gray>F3 koordinatları <aqua>gizlendi</aqua>.</gray>"
+  hide-coords-disabled:
+    type: ACTIONBAR
+    text: "<gray>F3 koordinatları <white>görünür yapıldı</white>.</gray>"
+  totem-particles-enabled:
+    type: ACTIONBAR
+    text: "<gray>Totem parçacıkları <aqua>açıldı</aqua>.</gray>"
+  totem-particles-disabled:
+    type: ACTIONBAR
+    text: "<gray>Totem parçacıkları <white>kapatıldı</white>.</gray>"
+  explosion-particles-enabled:
+    type: ACTIONBAR
+    text: "<gray>Patlama parçacıkları <aqua>açıldı</aqua>.</gray>"
+  explosion-particles-disabled:
+    type: ACTIONBAR
+    text: "<gray>Patlama parçacıkları <white>kapatıldı</white>.</gray>"
+  explosion-sounds-enabled:
+    type: ACTIONBAR
+    text: "<gray>Patlama sesleri <aqua>açıldı</aqua>.</gray>"
+  explosion-sounds-disabled:
+    type: ACTIONBAR
+    text: "<gray>Patlama sesleri <white>kapatıldı</white>.</gray>"
+  combat-timer-enabled:
+    type: ACTIONBAR
+    text: "<gray>Savaş sayacı <aqua>açıldı</aqua>.</gray>"
+  combat-timer-disabled:
+    type: ACTIONBAR
+    text: "<gray>Savaş sayacı <white>kapatıldı</white>.</gray>"
+  scoreboard-toggled:
+    type: ACTIONBAR
+    text: "<gray>Skor tablosu görünürlüğü değiştirildi.</gray>"
+  sb-line-enabled:
+    type: ACTIONBAR
+    text: "<gray>Skor tablosu satırı <aqua>gösteriliyor</aqua>.</gray>"
+  sb-line-disabled:
+    type: ACTIONBAR
+    text: "<gray>Skor tablosu satırı <white>gizlendi</white>.</gray>"
+  rtp-in-combat:
+    type: ACTIONBAR
+    text: "<gray>Savaştayken RTP kullanamazsın.</gray>"
+  only-players:
+    type: CHAT
+    text: "<gray>Bu komut sadece oyuncular tarafından kullanılabilir.</gray>"
+  reloaded:
+    type: CHAT
+    text: "<gray>TudySettings yapılandırması yenilendi.</gray>"
+  no-permission:
+    type: CHAT
+    text: "<gray>Bu komutu kullanma yetkin yok.</gray>"
+
+dialog:
+  pause-button: "<aqua>TudySMP</aqua>"
+  main-title: "<aqua>TudySMP</aqua>"
+  main-subtitle: "<gray>Bir kategori seçin</gray>"
+  close-button: "<red>Kapat</red>"
+  back-button: "<gray>← Geri Dön</gray>"
+  yes-button: "<green>Evet</green>"
+  no-button: "<red>Hayır</red>"
+  state-on: "AÇIK"
+  state-off: "KAPALI"
+  mode-all: "Herkes"
+  mode-friends: "Arkadaşlar"
+  mode-off: "Kapalı"
+  rtp-confirm-title: "<aqua>ʀᴛᴘ ᴏɴᴀʏɪ</aqua>"
+  rtp-confirm-body: "<gray>Rastgele bir konuma ışınlanmak istediğine emin misin?</gray>"
+  settings-title: "<aqua>ᴀʏᴀʀʟᴀʀ</aqua>"
+  settings-subtitle: "<gray>TudySMP ayarlarını değiştirmek için bir kategori seç</gray>"
+  main:
+    homes-label: "<white>⌂ Evler</white>"
+    homes-tooltip: "<gray>Evler menüsünü aç</gray>"
+    friends-label: "<white>☺ Arkadaşlar</white>"
+    friends-tooltip: "<gray>Arkadaşlar menüsünü aç</gray>"
+    rtp-label: "<white>✦ RTP</white>"
+    rtp-tooltip: "<gray>Rastgele güvenli bir konuma ışınlan</gray>"
+    stats-label: "<white>★ İstatistikler</white>"
+    stats-tooltip: "<gray>Kişisel istatistiklerini görüntüle</gray>"
+    leaderboard-label: "<white>♛ Sıralama</white>"
+    leaderboard-tooltip: "<gray>Sunucu liderlik tablolarını görüntüle</gray>"
+    settings-label: "<white>⚙ Ayarlar</white>"
+    settings-tooltip: "<gray>TudySMP ayar kategorilerini aç</gray>"
+    shard-shop-label: "<#A855F7>♦ Shard Market</#A855F7>"
+    shard-shop-tooltip: "<gray>Shard Market menüsünü aç</gray>"
+  cat:
+    chat: "✎ Sohbet"
+    chat-tip: "Sohbet ayarlarını aç"
+    notifications: "🔔 Bildirimler"
+    notifications-tip: "Bildirim ayarlarını aç"
+    teleports: "✦ Işınlanma"
+    teleports-tip: "Işınlanma (TPA) ayarlarını aç"
+    economy: "$ Ekonomi"
+    economy-tip: "Ekonomi ve değer ayarlarını aç"
+    gameplay: "⛏ Oynanış"
+    gameplay-tip: "Mob doğması, gece görüşü ve PvP ayarları"
+    visuals: "👁 Görseller"
+    visuals-tip: "Görsel ve ses efekti ayarlarını aç"
+    scoreboard: "▤ Skor Tablosu"
+    scoreboard-tip: "Sağ tablo satır ayarlarını aç"
+  title:
+    chat: "ꜱᴏʜʙᴇᴛ ᴀʏᴀʀʟᴀʀɪ"
+    notifications: "ʙɪʟᴅɪʀɪᴍ ᴀʏᴀʀʟᴀʀɪ"
+    teleports: "ɪşɪɴʟᴀɴᴍᴀ ᴀʏᴀʀʟᴀʀɪ"
+    economy: "ᴇᴋᴏɴᴏᴍɪ ᴀʏᴀʀʟᴀʀɪ"
+    gameplay: "ᴏʏɴᴀɴɪş ᴀʏᴀʀʟᴀʀɪ"
+    visuals: "ɢöʀꜱᴇʟ ᴀʏᴀʀʟᴀʀ"
+    scoreboard: "ꜱᴋᴏʀ ᴛᴀʙʟᴏꜱᴜ ᴀʏᴀʀʟᴀʀɪ"
+  opt:
+    chat: "Genel Sohbet"
+    mentions: "Bahsetmeler (@)"
+    private-messages: "Özel Mesajlar"
+    chat-sounds: "Sohbet Sesleri"
+    friend-requests: "Arkadaşlık İstekleri"
+    friend-join-quit: "Arkadaş Giriş/Çıkış"
+    auction-alerts: "İhale Bildirimleri"
+    order-alerts: "Sipariş Bildirimleri"
+    bounty-alerts: "Ödül Bildirimleri"
+    shard-alerts: "Bonus Shard Bildirimi"
+    pay-alerts: "Ödeme Bildirimleri"
+    server-sounds: "Sunucu Sesleri"
+    tpa: "Işınlanma İstekleri (TPA)"
+    tpa-auto: "Otomatik TPA Kabul"
+    tpa-menu: "TPA Onay Menüsü"
+    allow-payments: "Ödeme İzni"
+    auction-quick-buy: "İhale Hızlı Satın Alma"
+    auction-quick-sell: "İhale Hızlı Satış"
+    worth: "Eşya Değeri (Worth)"
+    mob-spawn: "Mob Doğması"
+    phantom-spawn: "Phantom Doğması"
+    nv: "Gece Görüşü"
+    destroy-pearl: "Ölünce İnciyi Yok Et"
+    fast-crystal: "Hızlı Kristal"
+    money-nametags: "Para İsim Etiketleri"
+    show-ranks: "Oyuncu Rütbelerini Göster"
+    hide-coords: "Koordinatları Gizle (F3)"
+    totem-particles: "Totem Parçacıkları"
+    explosion-particles: "Patlama Parçacıkları"
+    explosion-sounds: "Patlama Sesleri"
+    combat-timer: "Savaş Sayacı"
+    scoreboard: "Skor Tablosu"
+    sb-money: "Para Göster"
+    sb-shard: "Shard Göster"
+    sb-kills: "Öldürme Göster"
+    sb-deaths: "Ölüm Göster"
+    sb-playtime: "Oynama Süresi Göster"

@@ -23,6 +23,7 @@ import org.jetbrains.annotations.NotNull;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Locale;
 
 @SuppressWarnings("UnstableApiUsage")
 public final class TudySettingsBootstrap implements PluginBootstrap {
@@ -44,28 +45,33 @@ public final class TudySettingsBootstrap implements PluginBootstrap {
 
     @Override
     public void bootstrap(@NotNull BootstrapContext context) {
-        YamlConfiguration config = loadExistingConfig(context.getDataDirectory());
+        YamlConfiguration config = loadYaml(context.getDataDirectory().resolve("config.yml"));
+        String locale = config != null ? config.getString("locale", "en").trim().toLowerCase(Locale.ROOT) : "en";
+        YamlConfiguration localeYaml = loadYaml(context.getDataDirectory().resolve("locale").resolve("messages_" + locale + ".yml"));
+        if (localeYaml == null) {
+            localeYaml = loadYaml(context.getDataDirectory().resolve("locale").resolve("messages_en.yml"));
+        }
 
-        Component pauseButtonLabel = parse(config, "pause-menu.button-label", "<aqua>TudySMP</aqua>");
-        Component mainTitle = parse(config, "pause-menu.title", "<aqua>TudySMP</aqua>");
-        Component subtitle = parse(config, "pause-menu.subtitle", "<gray>Bir kategori seçin</gray>");
-        Component closeLabel = parse(config, "pause-menu.close-button", "<red>Kapat</red>");
+        Component pauseButtonLabel = parse(localeYaml, "dialog.pause-button", "<aqua>TudySMP</aqua>");
+        Component mainTitle = parse(localeYaml, "dialog.main-title", "<aqua>TudySMP</aqua>");
+        Component subtitle = parse(localeYaml, "dialog.main-subtitle", "<gray>Select a category</gray>");
+        Component closeLabel = parse(localeYaml, "dialog.close-button", "<red>Close</red>");
 
         List<ActionButton> buttons = List.of(
-                button(config, "main-menu.homes.label", "<white>⌂ Evler</white>",
-                        "main-menu.homes.tooltip", "<gray>Evler menüsünü aç</gray>", CLICK_HOMES),
-                button(config, "main-menu.friends.label", "<white>☺ Arkadaşlar</white>",
-                        "main-menu.friends.tooltip", "<gray>Arkadaşlar menüsünü aç</gray>", CLICK_FRIENDS),
-                button(config, "main-menu.teleport.label", "<white>✦ RTP</white>",
-                        "main-menu.teleport.tooltip", "<gray>Rastgele güvenli bir konuma ışınlan</gray>", CLICK_TELEPORT),
-                button(config, "main-menu.stats.label", "<white>★ İstatistikler</white>",
-                        "main-menu.stats.tooltip", "<gray>Kişisel istatistiklerini görüntüle</gray>", CLICK_STATS),
-                button(config, "main-menu.leaderboard.label", "<white>♛ Sıralama</white>",
-                        "main-menu.leaderboard.tooltip", "<gray>Sunucu liderlik tablolarını görüntüle</gray>", CLICK_LEADERBOARD),
-                button(config, "main-menu.settings.label", "<white>⚙ Ayarlar</white>",
-                        "main-menu.settings.tooltip", "<gray>TudySMP ayar kategorilerini aç</gray>", CLICK_SETTINGS),
-                button(config, "main-menu.shard-shop.label", "<#A855F7>♦ Shard Market</#A855F7>",
-                        "main-menu.shard-shop.tooltip", "<gray>Shard Market menüsünü aç</gray>", CLICK_SHARD_SHOP)
+                button(localeYaml, "dialog.main.homes-label", "<white>⌂ Homes</white>",
+                        "dialog.main.homes-tooltip", "<gray>Open your Homes menu</gray>", CLICK_HOMES),
+                button(localeYaml, "dialog.main.friends-label", "<white>☺ Friends</white>",
+                        "dialog.main.friends-tooltip", "<gray>Open your Friends menu</gray>", CLICK_FRIENDS),
+                button(localeYaml, "dialog.main.rtp-label", "<white>✦ RTP</white>",
+                        "dialog.main.rtp-tooltip", "<gray>Teleport to a random safe location</gray>", CLICK_TELEPORT),
+                button(localeYaml, "dialog.main.stats-label", "<white>★ Statistics</white>",
+                        "dialog.main.stats-tooltip", "<gray>View your personal statistics</gray>", CLICK_STATS),
+                button(localeYaml, "dialog.main.leaderboard-label", "<white>♛ Leaderboard</white>",
+                        "dialog.main.leaderboard-tooltip", "<gray>View server leaderboards</gray>", CLICK_LEADERBOARD),
+                button(localeYaml, "dialog.main.settings-label", "<white>⚙ Settings</white>",
+                        "dialog.main.settings-tooltip", "<gray>Open player settings</gray>", CLICK_SETTINGS),
+                button(localeYaml, "dialog.main.shard-shop-label", "<#A855F7>♦ Shard Shop</#A855F7>",
+                        "dialog.main.shard-shop-tooltip", "<gray>Open the Shard Shop menu</gray>", CLICK_SHARD_SHOP)
         );
 
         ActionButton exitButton = ActionButton.builder(closeLabel)
@@ -98,29 +104,28 @@ public final class TudySettingsBootstrap implements PluginBootstrap {
     }
 
     private ActionButton button(
-            YamlConfiguration config,
+            YamlConfiguration yaml,
             String labelPath,
             String defaultLabel,
             String tooltipPath,
             String defaultTooltip,
             Key clickKey
     ) {
-        return ActionButton.builder(parse(config, labelPath, defaultLabel))
-                .tooltip(parse(config, tooltipPath, defaultTooltip))
+        return ActionButton.builder(parse(yaml, labelPath, defaultLabel))
+                .tooltip(parse(yaml, tooltipPath, defaultTooltip))
                 .width(150)
                 .action(DialogAction.customClick(clickKey, null))
                 .build();
     }
 
-    private Component parse(YamlConfiguration config, String path, String fallback) {
-        String raw = config != null ? config.getString(path, fallback) : fallback;
+    private Component parse(YamlConfiguration yaml, String path, String fallback) {
+        String raw = yaml != null ? yaml.getString(path, fallback) : fallback;
         return MM.deserialize(raw != null ? raw : fallback);
     }
 
-    private YamlConfiguration loadExistingConfig(Path dataDir) {
-        Path configPath = dataDir.resolve("config.yml");
-        if (Files.isRegularFile(configPath)) {
-            return YamlConfiguration.loadConfiguration(configPath.toFile());
+    private YamlConfiguration loadYaml(Path path) {
+        if (Files.isRegularFile(path)) {
+            return YamlConfiguration.loadConfiguration(path.toFile());
         }
         return null;
     }

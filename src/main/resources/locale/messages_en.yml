@@ -1,0 +1,323 @@
+# TudySettings Messages & Dialog Localization (English)
+# type: CHAT | ACTIONBAR | TITLE
+
+messages:
+  chat-enabled:
+    type: ACTIONBAR
+    text: "<gray>Chat visibility <aqua>enabled</aqua>.</gray>"
+  chat-disabled:
+    type: ACTIONBAR
+    text: "<gray>Chat visibility <white>disabled</white>.</gray>"
+  mentions-enabled:
+    type: ACTIONBAR
+    text: "<gray>Mention notifications <aqua>enabled</aqua>.</gray>"
+  mentions-disabled:
+    type: ACTIONBAR
+    text: "<gray>Mention notifications <white>disabled</white>.</gray>"
+  private-messages-enabled:
+    type: ACTIONBAR
+    text: "<gray>Private messages <aqua>enabled</aqua>.</gray>"
+  private-messages-disabled:
+    type: ACTIONBAR
+    text: "<gray>Private messages <white>disabled</white>.</gray>"
+  pm-disabled-target:
+    type: ACTIONBAR
+    text: "<gray><white><target></white> has disabled private messages.</gray>"
+  chat-sounds-enabled:
+    type: ACTIONBAR
+    text: "<gray>Chat sounds <aqua>enabled</aqua>.</gray>"
+  chat-sounds-disabled:
+    type: ACTIONBAR
+    text: "<gray>Chat sounds <white>disabled</white>.</gray>"
+  chat-blocked-self:
+    type: CHAT
+    text: "<gray>Your chat is disabled. Enable it in Settings to send messages.</gray>"
+  tpa-enabled:
+    type: ACTIONBAR
+    text: "<gray>Teleport requests: <green>Everyone</green></gray>"
+  tpa-friends:
+    type: ACTIONBAR
+    text: "<gray>Teleport requests: <aqua>Friends Only</aqua></gray>"
+  tpa-disabled:
+    type: ACTIONBAR
+    text: "<gray>Teleport requests: <red>Off</red></gray>"
+  tpauto-enabled:
+    type: ACTIONBAR
+    text: "<gray>Auto-accept TPA <aqua>enabled</aqua>.</gray>"
+  tpauto-disabled:
+    type: ACTIONBAR
+    text: "<gray>Auto-accept TPA <white>disabled</white>.</gray>"
+  tpa-menu-enabled:
+    type: ACTIONBAR
+    text: "<gray>TPA confirmation menu <aqua>enabled</aqua>.</gray>"
+  tpa-menu-disabled:
+    type: ACTIONBAR
+    text: "<gray>TPA confirmation menu <white>disabled</white>. Accept requests via chat.</gray>"
+  friend-requests-enabled:
+    type: ACTIONBAR
+    text: "<gray>Friend requests <aqua>enabled</aqua>.</gray>"
+  friend-requests-disabled:
+    type: ACTIONBAR
+    text: "<gray>Friend requests <white>disabled</white>.</gray>"
+  friend-join-quit-enabled:
+    type: ACTIONBAR
+    text: "<gray>Friend join/quit alerts <aqua>enabled</aqua>.</gray>"
+  friend-join-quit-disabled:
+    type: ACTIONBAR
+    text: "<gray>Friend join/quit alerts <white>disabled</white>.</gray>"
+  auction-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Auction alerts <aqua>enabled</aqua>.</gray>"
+  auction-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Auction alerts <white>disabled</white>.</gray>"
+  order-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Order alerts <aqua>enabled</aqua>.</gray>"
+  order-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Order alerts <white>disabled</white>.</gray>"
+  bounty-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Bounty alerts <aqua>enabled</aqua>.</gray>"
+  bounty-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Bounty alerts <white>disabled</white>.</gray>"
+  shard-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Bonus shard alerts <aqua>enabled</aqua>.</gray>"
+  shard-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Bonus shard alerts <white>disabled</white>.</gray>"
+  pay-alerts-enabled:
+    type: ACTIONBAR
+    text: "<gray>Payment alerts <aqua>enabled</aqua>.</gray>"
+  pay-alerts-disabled:
+    type: ACTIONBAR
+    text: "<gray>Payment alerts <white>disabled</white>.</gray>"
+  server-sounds-enabled:
+    type: ACTIONBAR
+    text: "<gray>Server UI sounds <aqua>enabled</aqua>.</gray>"
+  server-sounds-disabled:
+    type: ACTIONBAR
+    text: "<gray>Server UI sounds <white>disabled</white>.</gray>"
+  pay-enabled:
+    type: ACTIONBAR
+    text: "<gray>Allow payments: <green>Everyone</green></gray>"
+  pay-friends:
+    type: ACTIONBAR
+    text: "<gray>Allow payments: <aqua>Friends Only</aqua></gray>"
+  pay-disabled:
+    type: ACTIONBAR
+    text: "<gray>Allow payments: <red>Off</red></gray>"
+  pay-blocked-off:
+    type: ACTIONBAR
+    text: "<gray><white><target></white> has disabled incoming payments.</gray>"
+  pay-blocked-friends:
+    type: ACTIONBAR
+    text: "<gray><white><target></white> only accepts payments from friends.</gray>"
+  auction-quick-buy-enabled:
+    type: ACTIONBAR
+    text: "<gray>Auction quick buy <aqua>enabled</aqua>.</gray>"
+  auction-quick-buy-disabled:
+    type: ACTIONBAR
+    text: "<gray>Auction quick buy <white>disabled</white>.</gray>"
+  auction-quick-sell-enabled:
+    type: ACTIONBAR
+    text: "<gray>Auction quick sell <aqua>enabled</aqua>.</gray>"
+  auction-quick-sell-disabled:
+    type: ACTIONBAR
+    text: "<gray>Auction quick sell <white>disabled</white>.</gray>"
+  mob-spawning-enabled:
+    type: ACTIONBAR
+    text: "<gray>Natural mob spawning nearby <aqua>enabled</aqua>.</gray>"
+  mob-spawning-disabled:
+    type: ACTIONBAR
+    text: "<gray>Natural mob spawning nearby <white>disabled</white>.</gray>"
+  phantom-spawning-enabled:
+    type: ACTIONBAR
+    text: "<gray>Phantom spawning <aqua>enabled</aqua>.</gray>"
+  phantom-spawning-disabled:
+    type: ACTIONBAR
+    text: "<gray>Phantom spawning <white>disabled</white>.</gray>"
+  nv-enabled:
+    type: ACTIONBAR
+    text: "<gray>Night vision <aqua>enabled</aqua>.</gray>"
+  nv-disabled:
+    type: ACTIONBAR
+    text: "<gray>Night vision <white>disabled</white>.</gray>"
+  destroy-pearl-enabled:
+    type: ACTIONBAR
+    text: "<gray>Destroy ender pearls on death <aqua>enabled</aqua>.</gray>"
+  destroy-pearl-disabled:
+    type: ACTIONBAR
+    text: "<gray>Destroy ender pearls on death <white>disabled</white>.</gray>"
+  fast-crystal-enabled:
+    type: ACTIONBAR
+    text: "<gray>Fast Crystal <aqua>enabled</aqua>.</gray>"
+  fast-crystal-disabled:
+    type: ACTIONBAR
+    text: "<gray>Fast Crystal <white>disabled</white>.</gray>"
+  worth-enabled:
+    type: ACTIONBAR
+    text: "<gray>Item worth display <aqua>enabled</aqua>.</gray>"
+  worth-disabled:
+    type: ACTIONBAR
+    text: "<gray>Item worth display <white>disabled</white>.</gray>"
+  money-nametags-enabled:
+    type: ACTIONBAR
+    text: "<gray>Balance nametags <aqua>enabled</aqua>.</gray>"
+  money-nametags-disabled:
+    type: ACTIONBAR
+    text: "<gray>Balance nametags <white>disabled</white>.</gray>"
+  show-ranks-enabled:
+    type: ACTIONBAR
+    text: "<gray>Player ranks <aqua>shown</aqua>.</gray>"
+  show-ranks-disabled:
+    type: ACTIONBAR
+    text: "<gray>Player ranks <white>hidden</white>.</gray>"
+  hide-coords-enabled:
+    type: ACTIONBAR
+    text: "<gray>F3 coordinates <aqua>hidden</aqua>.</gray>"
+  hide-coords-disabled:
+    type: ACTIONBAR
+    text: "<gray>F3 coordinates <white>visible</white>.</gray>"
+  totem-particles-enabled:
+    type: ACTIONBAR
+    text: "<gray>Totem particles <aqua>enabled</aqua>.</gray>"
+  totem-particles-disabled:
+    type: ACTIONBAR
+    text: "<gray>Totem particles <white>disabled</white>.</gray>"
+  explosion-particles-enabled:
+    type: ACTIONBAR
+    text: "<gray>Explosion particles <aqua>enabled</aqua>.</gray>"
+  explosion-particles-disabled:
+    type: ACTIONBAR
+    text: "<gray>Explosion particles <white>disabled</white>.</gray>"
+  explosion-sounds-enabled:
+    type: ACTIONBAR
+    text: "<gray>Explosion sounds <aqua>enabled</aqua>.</gray>"
+  explosion-sounds-disabled:
+    type: ACTIONBAR
+    text: "<gray>Explosion sounds <white>disabled</white>.</gray>"
+  combat-timer-enabled:
+    type: ACTIONBAR
+    text: "<gray>Combat timer bar <aqua>enabled</aqua>.</gray>"
+  combat-timer-disabled:
+    type: ACTIONBAR
+    text: "<gray>Combat timer bar <white>disabled</white>.</gray>"
+  scoreboard-toggled:
+    type: ACTIONBAR
+    text: "<gray>Scoreboard visibility toggled.</gray>"
+  sb-line-enabled:
+    type: ACTIONBAR
+    text: "<gray>Scoreboard line <aqua>shown</aqua>.</gray>"
+  sb-line-disabled:
+    type: ACTIONBAR
+    text: "<gray>Scoreboard line <white>hidden</white>.</gray>"
+  rtp-in-combat:
+    type: ACTIONBAR
+    text: "<gray>You cannot use RTP while in combat.</gray>"
+  only-players:
+    type: CHAT
+    text: "<gray>This command can only be used by players.</gray>"
+  reloaded:
+    type: CHAT
+    text: "<gray>TudySettings configuration and messages reloaded.</gray>"
+  no-permission:
+    type: CHAT
+    text: "<gray>You do not have permission to use this command.</gray>"
+
+dialog:
+  pause-button: "<aqua>TudySMP</aqua>"
+  main-title: "<aqua>TudySMP</aqua>"
+  main-subtitle: "<gray>Select a category</gray>"
+  close-button: "<red>Close</red>"
+  back-button: "<gray>← Back</gray>"
+  yes-button: "<green>Yes</green>"
+  no-button: "<red>No</red>"
+  state-on: "ON"
+  state-off: "OFF"
+  mode-all: "Everyone"
+  mode-friends: "Friends"
+  mode-off: "Off"
+  rtp-confirm-title: "<aqua>ʀᴛᴘ ᴄᴏɴꜰɪʀᴍ</aqua>"
+  rtp-confirm-body: "<gray>Are you sure you want to teleport to a random location?</gray>"
+  settings-title: "<aqua>ꜱᴇᴛᴛɪɴɢꜱ</aqua>"
+  settings-subtitle: "<gray>Select a category to customize your settings</gray>"
+  main:
+    homes-label: "<white>⌂ Homes</white>"
+    homes-tooltip: "<gray>Open your Homes menu</gray>"
+    friends-label: "<white>☺ Friends</white>"
+    friends-tooltip: "<gray>Open your Friends menu</gray>"
+    rtp-label: "<white>✦ RTP</white>"
+    rtp-tooltip: "<gray>Teleport to a random safe location</gray>"
+    stats-label: "<white>★ Statistics</white>"
+    stats-tooltip: "<gray>View your personal statistics</gray>"
+    leaderboard-label: "<white>♛ Leaderboard</white>"
+    leaderboard-tooltip: "<gray>View server leaderboards</gray>"
+    settings-label: "<white>⚙ Settings</white>"
+    settings-tooltip: "<gray>Open player settings</gray>"
+    shard-shop-label: "<#A855F7>♦ Shard Shop</#A855F7>"
+    shard-shop-tooltip: "<gray>Open the Shard Shop menu</gray>"
+  cat:
+    chat: "✎ Chat"
+    chat-tip: "Open chat settings"
+    notifications: "🔔 Notifications"
+    notifications-tip: "Open notification settings"
+    teleports: "✦ Teleports"
+    teleports-tip: "Open teleport (TPA) settings"
+    economy: "$ Economy"
+    economy-tip: "Open economy and worth settings"
+    gameplay: "⛏ Gameplay"
+    gameplay-tip: "Open gameplay settings"
+    visuals: "👁 Visuals"
+    visuals-tip: "Open visual and audio effect settings"
+    scoreboard: "▤ Scoreboard"
+    scoreboard-tip: "Open sidebar scoreboard settings"
+  title:
+    chat: "ᴄʜᴀᴛ ꜱᴇᴛᴛɪɴɢꜱ"
+    notifications: "ɴᴏᴛɪꜰɪᴄᴀᴛɪᴏɴ ꜱᴇᴛᴛɪɴɢꜱ"
+    teleports: "ᴛᴇʟᴇᴘᴏʀᴛ ꜱᴇᴛᴛɪɴɢꜱ"
+    economy: "ᴇᴄᴏɴᴏᴍʏ ꜱᴇᴛᴛɪɴɢꜱ"
+    gameplay: "ɢᴀᴍᴇᴘʟᴀʏ ꜱᴇᴛᴛɪɴɢꜱ"
+    visuals: "ᴠɪꜱᴜᴀʟ ꜱᴇᴛᴛɪɴɢꜱ"
+    scoreboard: "ꜱᴄᴏʀᴇʙᴏᴀʀᴅ ꜱᴇᴛᴛɪɴɢꜱ"
+  opt:
+    chat: "Global Chat"
+    mentions: "Mentions (@)"
+    private-messages: "Private Messages"
+    chat-sounds: "Chat Sounds"
+    friend-requests: "Friend Requests"
+    friend-join-quit: "Friend Join/Quit"
+    auction-alerts: "Auction Alerts"
+    order-alerts: "Order Alerts"
+    bounty-alerts: "Bounty Alerts"
+    shard-alerts: "Bonus Shard Alerts"
+    pay-alerts: "Pay Alerts"
+    server-sounds: "Server Sounds"
+    tpa: "Teleport Requests (TPA)"
+    tpa-auto: "Auto-Accept TPA"
+    tpa-menu: "TPA Confirmation Menu"
+    allow-payments: "Allow Payments"
+    auction-quick-buy: "Auction Quick Buy"
+    auction-quick-sell: "Auction Quick Sell"
+    worth: "Item Worth Lore"
+    mob-spawn: "Mob Spawning"
+    phantom-spawn: "Phantom Spawning"
+    nv: "Night Vision"
+    destroy-pearl: "Destroy Pearl on Death"
+    fast-crystal: "Fast Crystal"
+    money-nametags: "Balance Nametags"
+    show-ranks: "Show Player Ranks"
+    hide-coords: "Hide Coordinates (F3)"
+    totem-particles: "Totem Particles"
+    explosion-particles: "Explosion Particles"
+    explosion-sounds: "Explosion Sounds"
+    combat-timer: "Combat Timer"
+    scoreboard: "Scoreboard"
+    sb-money: "Show Balance"
+    sb-shard: "Show Shards"
+    sb-kills: "Show Kills"
+    sb-deaths: "Show Deaths"
+    sb-playtime: "Show Playtime"

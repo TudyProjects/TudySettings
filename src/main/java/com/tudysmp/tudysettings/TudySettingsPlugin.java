@@ -1,14 +1,19 @@
 package com.tudysmp.tudysettings;
 
+import com.github.retrooper.packetevents.PacketEvents;
+import com.github.retrooper.packetevents.event.PacketListenerCommon;
 import com.mojang.brigadier.Command;
 import com.tudysmp.tudysettings.dialog.DialogService;
 import com.tudysmp.tudysettings.hook.SettingsPlaceholderExpansion;
 import com.tudysmp.tudysettings.listener.DialogClickListener;
 import com.tudysmp.tudysettings.listener.PlayerPreferenceListener;
+import com.tudysmp.tudysettings.listener.SettingsPacketListener;
+import com.tudysmp.tudysettings.service.MessageService;
 import com.tudysmp.tudysettings.storage.PlayerSettingsManager;
 import com.tudysmp.tudysettings.storage.StorageFactory;
 import com.tudysmp.tudysettings.storage.StorageProvider;
 import com.tudysmp.tudysettings.util.EconomyHook;
+import com.tudysmp.tudysettings.util.UpdateChecker;
 import io.papermc.paper.command.brigadier.Commands;
 import io.papermc.paper.plugin.lifecycle.event.types.LifecycleEvents;
 import net.kyori.adventure.text.Component;
@@ -25,6 +30,9 @@ public final class TudySettingsPlugin extends JavaPlugin {
 
     private PlayerSettingsManager settingsManager;
     private DialogService dialogService;
+    private MessageService messageService;
+    private SettingsPacketListener packetListener;
+    private PacketListenerCommon packetListenerCommon;
 
     @Override
     public void onEnable() {
@@ -37,16 +45,23 @@ public final class TudySettingsPlugin extends JavaPlugin {
         this.settingsManager = new PlayerSettingsManager(provider);
         this.settingsManager.loadAsync();
 
-        this.dialogService = new DialogService(this, economyHook, settingsManager);
+        this.messageService = new MessageService(this);
+        this.dialogService = new DialogService(this, economyHook, settingsManager, messageService);
 
         getServer().getPluginManager().registerEvents(
-                new DialogClickListener(this, dialogService, settingsManager),
+                new DialogClickListener(this, dialogService, settingsManager, messageService),
                 this
         );
         getServer().getPluginManager().registerEvents(
-                new PlayerPreferenceListener(this, settingsManager, dialogService),
+                new PlayerPreferenceListener(this, settingsManager, dialogService, messageService),
                 this
         );
+
+        if (getServer().getPluginManager().isPluginEnabled("packetevents")) {
+            this.packetListener = new SettingsPacketListener(settingsManager);
+            this.packetListenerCommon = PacketEvents.getAPI().getEventManager().registerListener(packetListener);
+            getComponentLogger().info(Component.text("TudySettings PacketEvents visual/sound filters active!", NamedTextColor.AQUA));
+        }
 
         registerCommands();
 
@@ -54,14 +69,30 @@ public final class TudySettingsPlugin extends JavaPlugin {
             new SettingsPlaceholderExpansion(settingsManager).register();
         }
 
-                new com.tudysmp.tudysettings.util.UpdateChecker(this).checkAsync();
-getComponentLogger().info(Component.text("TudySettings başarıyla yüklendi!", NamedTextColor.AQUA));
+        new UpdateChecker(this).checkAsync();
+        getComponentLogger().info(Component.text("TudySettings enabled!", NamedTextColor.AQUA));
     }
 
     @Override
     public void onDisable() {
+        if (packetListenerCommon != null && getServer().getPluginManager().isPluginEnabled("packetevents")) {
+            PacketEvents.getAPI().getEventManager().unregisterListener(packetListenerCommon);
+            packetListenerCommon = null;
+        }
         if (settingsManager != null) {
             settingsManager.shutdown();
+        }
+    }
+
+    public void applyReducedDebugInfo(Player player, boolean hideCoords) {
+        if (packetListener != null) {
+            packetListener.applyReducedDebugInfo(player, hideCoords);
+        }
+    }
+
+    public void refreshRanksFor(Player player, boolean showRanks) {
+        if (packetListener != null) {
+            packetListener.refreshRanksFor(player, showRanks);
         }
     }
 
@@ -97,6 +128,26 @@ getComponentLogger().info(Component.text("TudySettings başarıyla yüklendi!", 
         return settingsManager != null && settingsManager.isShardAlertsEnabled(uuid);
     }
 
+    public boolean isPayAlertsEnabled(UUID uuid) {
+        return settingsManager == null || settingsManager.isPayAlertsEnabled(uuid);
+    }
+
+    public boolean isChatSoundsEnabled(UUID uuid) {
+        return settingsManager == null || settingsManager.isChatSoundsEnabled(uuid);
+    }
+
+    public boolean isServerSoundsEnabled(UUID uuid) {
+        return settingsManager == null || settingsManager.isServerSoundsEnabled(uuid);
+    }
+
+    public boolean isCombatTimerEnabled(UUID uuid) {
+        return settingsManager == null || settingsManager.isCombatTimerEnabled(uuid);
+    }
+
+    public boolean isShowRanksEnabled(UUID uuid) {
+        return settingsManager == null || settingsManager.isShowRanksEnabled(uuid);
+    }
+
     private void registerCommands() {
         getLifecycleManager().registerEventHandler(LifecycleEvents.COMMANDS, event -> {
             Commands commands = event.registrar();
@@ -105,7 +156,7 @@ getComponentLogger().info(Component.text("TudySettings başarıyla yüklendi!", 
                             .executes(ctx -> {
                                 CommandSender sender = ctx.getSource().getSender();
                                 if (!(sender instanceof Player player)) {
-                                    sender.sendMessage(Component.text("Bu komut sadece oyuncular tarafından kullanılabilir.", NamedTextColor.RED));
+                                    messageService.send(sender, "only-players");
                                     return Command.SINGLE_SUCCESS;
                                 }
                                 dialogService.openMainMenu(player);
@@ -115,12 +166,12 @@ getComponentLogger().info(Component.text("TudySettings başarıyla yüklendi!", 
                                     .requires(src -> src.getSender().hasPermission("tudysettings.admin"))
                                     .executes(ctx -> {
                                         reloadConfig();
-                                        String msg = getConfig().getString("messages.reloaded", "<green>TudySettings yapılandırması yenilendi.</green>");
-                                        ctx.getSource().getSender().sendMessage(dialogService.parse(msg));
+                                        messageService.reload();
+                                        messageService.send(ctx.getSource().getSender(), "reloaded");
                                         return Command.SINGLE_SUCCESS;
                                     }))
                             .build(),
-                    "TudySMP ana menüsünü açar veya yapılandırmayı yeniler.",
+                    "Opens the TudySMP main menu or reloads configuration.",
                     List.of("ayarlar", "menu")
             );
         });
